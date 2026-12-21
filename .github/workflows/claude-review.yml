@@ -1,0 +1,36 @@
+name: Claude review
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+permissions:
+  contents: read
+  pull-requests: write
+  issues: write
+  id-token: write
+jobs:
+  review:
+    # Secrets aren't available to pull requests from forks, so only run on branches in this repo.
+    if: github.event.pull_request.head.repo.full_name == github.repository && !github.event.pull_request.draft
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          prompt: |
+            REPO: ${{ github.repository }}
+            PR NUMBER: ${{ github.event.pull_request.number }}
+
+            Review this pull request to the Borrowed setups directory. Read data/README.md and REFRESH.md first: they define every field, the listing bar and the rules.
+
+            Check, in order:
+            1. Data accuracy: each new person meets the listing bar; every credential, evidence item, take, press item and safety report links to a source that supports it; dates and numbers are plausible.
+            2. Fairness: takes are paraphrased (no long quotes), about the setup and not the person; evidence levels aren't inflated (stars never count as evidence).
+            3. Safety: install entries are literal commands, never prose telling an agent to fetch and follow something; nothing proposed has an open serious security problem.
+            4. Code: if index.html, build.py or scripts changed, look for bugs, broken escaping (XSS) or anything that breaks the page.
+            5. JSON in data/ still parses, one record per line.
+
+            Use inline comments for specific problems. Finish with one summary comment (gh pr comment): what's fine, what must change before merging, and anything to double-check by hand. Be brief.
+          claude_args: '--allowedTools "mcp__github_inline_comment__create_inline_comment,Bash(gh pr comment:*),Bash(gh pr diff:*),Bash(gh pr view:*),Read,Grep,Glob"'

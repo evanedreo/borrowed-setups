@@ -1,0 +1,39 @@
+# Daily refresh instructions
+
+A scheduled cloud task follows this file once a day. GitHub stats and stars refresh separately (the "Refresh GitHub stats" Action), so leave those numbers alone.
+
+The goal is a single pull request a human can review in a few minutes. **Nothing goes live until that pull request is merged.** Never push to `main`.
+
+## 1. New coverage ("Seen in")
+
+For each person in `data/people.json`, look for coverage from the past 7 days about them **and their Claude skills or setup**: articles, podcasts, videos, talks, Hacker News threads with 100+ points, newsletters.
+
+- Open each link and confirm it is real and clearly about them. Use the real headline.
+- Add at most one new item per person per day, and keep each person's `press` at 3 items: newest first, dropping the oldest.
+- Follow the `press` rules in `data/README.md`.
+
+## 2. New people and skills (proposals)
+
+Look for people who newly publish Claude skills or Claude Code setups and meet the listing bar in `data/README.md`: a leading role at a well-known company or project, 10k+ GitHub followers, or a setup repo with 10k+ stars. Prefer fields that are thin today, such as writing, marketing, product, science and security.
+
+- Propose at most 3 people and 3 skills per day. Zero is a fine answer: don't stretch to fill the quota.
+- For each new person, fill every required field in `data/README.md`, including sourced `credentials`, `stats` from `gh api graphql`, `evidence` and a `safety` check (below). Save their GitHub avatar to `avatars/<handle>.jpg` with the curl command in `data/README.md`.
+- Never add anyone who asked to be removed. Check closed issues labelled `removal` or titled "Remove".
+
+## 3. Safety check for new entries
+
+Read the repo's files with `gh api` (never install it or run its code). Note any hooks, MCP servers, bundled scripts, network calls, reading of keys or cookies, unpinned installs, and open security issues. Set `safety.level` to `clear`, `review` or `caution` as `data/README.md` describes. If you find an open, serious security problem (malware, credential theft, hidden instructions to the agent), don't propose the entry. Explain why in the pull request instead.
+
+## 4. Open the pull request
+
+- Branch: `refresh/YYYY-MM-DD`.
+- Run `python3 build.py`. It must succeed, and `data/*.json` must still parse.
+- Title: `Daily refresh YYYY-MM-DD: N new people, N skills, N news`.
+- Body: one section per new person or skill, giving who they are, why they meet the bar (with links), the evidence level, the safety level and anything doubtful. Then list the news items with links.
+- If nothing new was found, don't open a pull request.
+
+## Rules
+
+- Paraphrase. Never copy more than a few words from any source.
+- Every claim links to a source you opened.
+- Don't edit `index.html`, `build.py`, workflows or this file.
