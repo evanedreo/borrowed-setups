@@ -26,7 +26,7 @@ DESC = ("A directory of credible people who publish Claude skills and Claude Cod
         "writing, marketing, product and research. Each profile shows sourced credentials, evidence that the setup "
         "helps, honest takes, a safety check and install commands.")
 EVL = {"independent": "Tested independently", "author": "Tested by the author", "none": "No solid test yet"}
-SFL = {"clear": "No known issues", "review": "Read before installing", "caution": "Open security report"}
+SFL = {"clear": "No known issues", "review": "No known issues (read before installing)", "caution": "Unsafe: open security report"}
 
 e = lambda s: html.escape(str(s or ""), quote=True)
 
@@ -186,9 +186,9 @@ def person_page(p):
             f'<li><a href="{e(x["url"])}">{e(x["title"])}</a> <span class="mute">{e(x.get("outlet", ""))} {e(x.get("date", ""))}</span></li>' for x in p["press"][:8]) + "</ul>")
     b.append(f'<a class="cta" href="../../#{e(p["handle"])}">Open in the directory</a>')
     b.append(f'<footer>Independent directory, not affiliated with Anthropic or anyone listed. Checked {e(p.get("checked", ""))}. '
-             f'Listed and want changes or removal? <a href="{REPO_URL}/issues/new?title=Remove+or+correct+{e(p["handle"])}">Open an issue</a>.</footer>')
+             f'Listed and want changes or removal? <a href="{REPO_URL}/issues/new?title=Remove+or+correct+{e(p["handle"])}">Open an issue</a>. <a href="../../#legal">Terms and privacy</a>.</footer>')
     doc = (f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
-           f"<title>{e(title)}</title>\n{head_tags(title, desc, url_for(p), BASE + p['avatar'] if p.get('avatar') else None, ld)}"
+           f"<title>{e(title)}</title>\n<link rel=\"icon\" href=\"../../favicon.svg\" type=\"image/svg+xml\"><link rel=\"apple-touch-icon\" href=\"../../apple-touch-icon.png\">\n{head_tags(title, desc, url_for(p), BASE + p['avatar'] if p.get('avatar') else None, ld)}"
            f"<style>{PAGE_CSS}</style></head><body><main>{''.join(b)}</main></body></html>")
     d = OUT / "p" / p["handle"]
     d.mkdir(parents=True, exist_ok=True)
@@ -241,6 +241,8 @@ def main():
     OUT.mkdir()
     shutil.copytree(ROOT / "data", OUT / "data", ignore=shutil.ignore_patterns("*.md"))
     shutil.copytree(ROOT / "avatars", OUT / "avatars")
+    for f in ("favicon.svg", "apple-touch-icon.png"):
+        shutil.copy(ROOT / f, OUT / f)
     (OUT / ".nojekyll").write_text("")
     build_index()
     for p in PEOPLE:

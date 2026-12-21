@@ -4,7 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Borrowed setups</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111112" media="(prefers-color-scheme: dark)">
 <meta name="claude:search" content="A calm directory of credible people who publish Claude skills, across coding, design, writing, marketing, product, research and more. Browse profiles with sourced credentials, GitHub stats and press coverage, then build a stack of setups and copy one install script. Like a curated who-uses-what list or Read.cv for Claude Code setups.">
+<script>try{const t=localStorage.getItem("bs-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch{}</script>
 <!--seo-->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap">
@@ -154,6 +159,7 @@ footer .col{display:grid;gap:6px;border-top:1px solid var(--line);padding-top:20
 .add .ico{width:16px;height:16px}
 @media(pointer:coarse){.add{width:44px;height:44px}}
 header nav a.stk{color:var(--ink)}
+.theme{display:inline-grid;place-items:center;width:40px;height:40px;margin-left:2px;border:0;border-radius:8px;background:transparent;color:var(--mute);cursor:pointer}.theme:hover{color:var(--ink);background:var(--hover)}.theme svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 header nav a .n{display:inline-grid;place-items:center;min-width:20px;height:20px;margin-left:6px;padding:0 6px;border-radius:999px;background:var(--ink);color:var(--bg);font-size:12px;font-variant-numeric:tabular-nums}
 .btn.ghost{background:transparent;color:var(--ink);box-shadow:0 0 0 1px var(--line)}
 .btn.ghost:hover{box-shadow:0 0 0 1px var(--mute)}
@@ -183,8 +189,11 @@ header nav a .n{display:inline-grid;place-items:center;min-width:20px;height:20p
 .ev.independent{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .ev.author{color:var(--ink);border-color:var(--mute)}
 .ev.caution{color:light-dark(#b42318,#ff9b8f);border-color:currentColor}
-.ev.review{color:var(--ink);border-color:var(--mute)}
+.ev.review,.ev.clear{color:var(--mute);border-color:var(--line)}
+.legaltext{max-width:68ch;font-size:15px;color:var(--mute)}.legaltext p{margin:0 0 12px}.legaltext b{color:var(--ink);font-weight:500}
+.legend{font-size:13px;color:var(--mute);margin:6px 0 0;max-width:72ch}.legend b{color:light-dark(#b42318,#ff9b8f);font-weight:500}
 .flags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding:0;list-style:none}.flags li{font-size:12px;padding:2px 8px;border-radius:6px;background:var(--soft);color:var(--mute)}
+.who em b.unsafe{color:light-dark(#b42318,#ff9b8f);font-weight:500}
 .warn{margin:0 0 12px;font-size:14px;color:light-dark(#b42318,#ff9b8f)}
 .meta .ev{display:flex;width:fit-content;height:20px;padding:0 8px;font-size:11px;margin:4px 0 0 auto}
 .evhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
@@ -204,7 +213,7 @@ header nav a .n{display:inline-grid;place-items:center;min-width:20px;height:20p
 <header>
   <div class="col">
     <a class="mark" href="#"><i aria-hidden="true"></i>Borrowed setups</a>
-    <nav aria-label="Sections"><a href="#people">People</a><a href="#skills">Skills</a><a href="#news">News</a><a href="#submit">Submit</a><a href="#stack" class="stk" id="navstack">Stack<span class="n" id="navn" hidden></span></a></nav>
+    <nav aria-label="Sections"><a href="#people">People</a><a href="#skills">Skills</a><a href="#news">News</a><a href="#submit">Submit</a><a href="#stack" class="stk" id="navstack">Stack<span class="n" id="navn" hidden></span></a><button type="button" class="theme" id="theme" aria-label="Switch to dark theme"></button></nav>
   </div>
 </header>
 
@@ -214,6 +223,7 @@ header nav a .n{display:inline-grid;place-items:center;min-width:20px;height:20p
   <div class="col">
     <span>Borrowed setups is an independent directory, not affiliated with Anthropic or anyone listed. Being listed is not an endorsement.</span>
     <span>Each setup belongs to its author; follow its license. Photos are each person's public GitHub avatar. Records checked December 2026; star counts are approximate.</span>
+    <span><a href="#legal">Terms, privacy and takedowns</a> · <a href="https://github.com/evanedreo/borrowed-setups" target="_blank" rel="noopener">Source on GitHub</a></span>
   </div>
 </footer>
 
@@ -227,6 +237,7 @@ header nav a .n{display:inline-grid;place-items:center;min-width:20px;height:20p
     </div>
     <div class="chips" id="chips" role="group" aria-label="Filter by field"></div>
     <p class="count" id="count"></p>
+    <p class="legend"><b>Unsafe</b> means an open, unfixed security report that affects people who install it, or any sign of malware, credential theft or hidden instructions to the agent. <span>No known issues</span> means we found none of that when we read the repo. It isn't a guarantee, so read a setup before installing it.</p>
     <ul class="list" id="list"></ul>
     <button class="more" type="button" id="more" hidden>Show more people</button>
   </section>
@@ -268,6 +279,18 @@ header nav a .n{display:inline-grid;place-items:center;min-width:20px;height:20p
       <a class="btn alt" id="f-issue" target="_blank" rel="noopener" href="https://github.com/evanedreo/borrowed-setups/issues/new">Open as GitHub issue</a>
     </form>
   </section>
+
+  <section class="col" id="legal">
+    <div class="h"><h2>Terms, privacy and takedowns</h2></div>
+    <div class="legaltext">
+      <p><b>What this is.</b> An independent directory, not affiliated with Anthropic or anyone listed. A listing is not an endorsement, and nothing here is professional, legal or security advice.</p>
+      <p><b>No guarantees.</b> Credentials, evidence, takes and safety labels are our best reading of public sources on the date shown, and they can be wrong or out of date. "No known issues" is not a promise that a setup is safe. Each setup is its author's software under its own license, and you install it at your own risk.</p>
+      <p><b>Sources and fair use.</b> Every claim links to its source. Opinions are paraphrased and belong to the people who expressed them. Photos are each person's public GitHub avatar. Names and trademarks belong to their owners.</p>
+      <p><b>Corrections and removal.</b> If you're listed and want something corrected, or want to be removed, <a href="https://github.com/evanedreo/borrowed-setups/issues/new?title=Remove+or+correct+a+listing" target="_blank" rel="noopener">open an issue</a> and we'll act on it promptly. Removed people aren't re-added.</p>
+      <p><b>Privacy.</b> No accounts, no ads, no analytics and no tracking cookies. Your stack and theme choice are saved only in your own browser. The site is hosted on GitHub Pages, and fonts load from Google Fonts. Both see standard request data such as your IP address, under their own privacy policies. Anything you submit through a GitHub issue is public.</p>
+      <p><b>License.</b> Site code is MIT. Directory text is CC BY 4.0. Photos, trademarks and the listed setups are not covered. See <a href="https://github.com/evanedreo/borrowed-setups/blob/main/LICENSE" target="_blank" rel="noopener">LICENSE</a>.</p>
+    </div>
+  </section>
 </template>
 
 <script>
@@ -305,8 +328,8 @@ function people(){
 function drawList(){
   const l=people(),vis=l.slice(0,st.shown);
   $('list').innerHTML=vis.length?vis.map(s=>`<li class="person"><a href="#${esc(s.handle)}">${avatar(s)}
-    <span class="who"><b>${esc(s.name)}</b><span>${esc(s.role)}</span>${s.stats.followers?`<em>${fmt(s.stats.followers)} followers · ${esc(s.setup)}${s.evidence.level!=='none'?' · '+EVS[s.evidence.level]:''}</em>`:''}</span>
-    <span class="meta"><b>${esc(s.setup||'')}</b>${s.stats.followers?fmt(s.stats.followers)+' followers':''}${s.evidence.level!=='none'?`<i class="ev ${s.evidence.level}" style="font-style:normal">${EVS[s.evidence.level]}</i>`:''}${s.safety.level==='caution'?`<i class="ev caution" style="font-style:normal">Security report</i>`:''}</span></a>${addBtn('p:'+s.handle,s.name)}</li>`).join(''):`<li class="empty">${SETUPS.length?`No one matches${st.q?` “${esc(st.q)}”`:''}${st.tag!=='All'?` in ${esc(st.tag)}`:''}. <button type="button" class="reset" id="reset">Show everyone</button>`:'No people loaded. Reload the page to try again.'}</li>`;
+    <span class="who"><b>${esc(s.name)}</b><span>${esc(s.role)}</span>${s.stats.followers?`<em>${fmt(s.stats.followers)} followers · ${esc(s.setup)}${s.evidence.level!=='none'?' · '+EVS[s.evidence.level]:''}${s.safety.level==='caution'?' · <b class="unsafe">Unsafe</b>':''}</em>`:''}</span>
+    <span class="meta"><b>${esc(s.setup||'')}</b>${s.stats.followers?fmt(s.stats.followers)+' followers':''}${s.evidence.level!=='none'?`<i class="ev ${s.evidence.level}" style="font-style:normal">${EVS[s.evidence.level]}</i>`:''}${s.safety.level?`<i class="ev ${s.safety.level==='caution'?'caution':'clear'}" style="font-style:normal">${SAFE(s)}</i>`:''}</span></a>${addBtn('p:'+s.handle,s.name)}</li>`).join(''):`<li class="empty">${SETUPS.length?`No one matches${st.q?` “${esc(st.q)}”`:''}${st.tag!=='All'?` in ${esc(st.tag)}`:''}. <button type="button" class="reset" id="reset">Show everyone</button>`:'No people loaded. Reload the page to try again.'}</li>`;
   $('reset')?.addEventListener('click',()=>{st.q='';st.tag='All';st.shown=PAGE;$('q').value='';document.querySelectorAll('[data-tag]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tag==='All'));drawList()});
   $('count').textContent=`${l.length} ${l.length===1?'person':'people'}${st.tag!=='All'?' · '+st.tag:''}`;
   $('more').hidden=l.length<=st.shown;
@@ -315,7 +338,7 @@ function drawList(){
 function drawSkills(){
   const q=st.q,by=r=>SETUPS.find(s=>s.repo===r);
   const l=SKILLS.filter(s=>{const p=by(s.repo);return !q||[s.name,s.repo,s.about,p?.name].join(' ').toLowerCase().includes(q)});
-  $('skilllist').innerHTML=l.length?l.map(s=>{const p=by(s.repo);return `<div class="row"><div class="top"><code>${esc(s.name)}</code>${p?`<a class="from" href="#${esc(p.handle)}">${avatar(p)}${esc(p.name)}</a>`:`<span class="from">${esc(s.repo)}</span>`}${p&&p.safety.level==='caution'?`<i class="ev caution" style="font-style:normal;height:20px;font-size:11px">Security report</i>`:''}${s.install.length?addBtn('k:'+s.name,s.name):''}</div><p>${esc(s.about)}</p>${s.install.length?cmdBox(s.install.join('\n')):''}</div>`}).join(''):`<p class="empty">No skills match “${esc(q)}”.</p>`;
+  $('skilllist').innerHTML=l.length?l.map(s=>{const p=by(s.repo);return `<div class="row"><div class="top"><code>${esc(s.name)}</code>${p?`<a class="from" href="#${esc(p.handle)}">${avatar(p)}${esc(p.name)}</a>`:`<span class="from">${esc(s.repo)}</span>`}${p&&p.safety.level==='caution'?`<i class="ev caution" style="font-style:normal;height:20px;font-size:11px">Unsafe</i>`:''}${s.install.length?addBtn('k:'+s.name,s.name):''}</div><p>${esc(s.about)}</p>${s.install.length?cmdBox(s.install.join('\n')):''}</div>`}).join(''):`<p class="empty">No skills match “${esc(q)}”.</p>`;
 }
 function home(scrollTo){
   $('view').innerHTML=$('home').innerHTML;
@@ -342,12 +365,12 @@ function profile(i){
       <div class="stats">${s.stats.followers?`<div><b>${fmt(s.stats.followers)}</b><span>GitHub followers</span></div>`:''}${s.stats.contributions?`<div><b>${fmt(Math.round(s.stats.contributions/12))}</b><span>contributions a month</span></div>`:''}${s.stars?`<div><b>${esc(s.stars)}</b><span>stars on this setup</span></div>`:''}${s.stats.since?`<div><b>${esc(s.stats.since)}</b><span>on GitHub since</span></div>`:''}</div>
       <p class="small">GitHub figures checked ${esc(s.checked||'recently')}. Contributions are GitHub's count for the past year, averaged per month, and include private contributions GitHub reports.</p></div>
     <div class="block"><h2>Does it help?</h2><div class="evhead"><span class="ev ${s.evidence.level}">${EVL[s.evidence.level]}</span></div><p>${esc(s.evidence.summary||'No published test of whether it improves results.')}</p>${s.evidence.items.length?`<ul class="evsrc">${s.evidence.items.map(x=>`<li><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.text)} ${I_OUT}</a></li>`).join('')}</ul>`:''}<p class="small">Stars and followers show popularity, not whether a setup makes Claude better. Independent tests count most; an author's own tests count less.</p></div>
-    ${s.safety.level?`<div class="block"><h2>Safety check</h2><div class="evhead"><span class="ev ${s.safety.level}">${SFL[s.safety.level]}</span></div><p>${esc(s.safety.summary)}</p>${s.safety.flags.length?`<ul class="flags" aria-label="What it does">${s.safety.flags.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>`:''}${s.safety.reports.length?`<ul class="evsrc">${s.safety.reports.map(x=>`<li><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.text)} (${x.status==='fixed'?'fixed':'open'}) ${I_OUT}</a></li>`).join('')}</ul>`:''}<p class="small">We read the repo's files without running them. That lowers the risk but can't guarantee a setup is safe, so read it before installing.</p></div>`:''}
+    ${s.safety.level?`<div class="block"><h2>Safety check</h2><div class="evhead"><span class="ev ${s.safety.level}">${SFL[s.safety.level]}</span></div><p>${esc(s.safety.summary)}</p>${s.safety.flags.length?`<ul class="flags" aria-label="What it does">${s.safety.flags.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>`:''}${s.safety.reports.length?`<ul class="evsrc">${s.safety.reports.map(x=>`<li><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.text)} (${x.status==='fixed'?'fixed':'open'}) ${I_OUT}</a></li>`).join('')}</ul>`:''}<p class="small">Unsafe means an open, unfixed security report that affects people who install it, or any sign of malware, credential theft or hidden instructions to the agent. We read the repo's files without running them, so \"No known issues\" lowers the risk but isn't a guarantee.</p></div>`:''}
     <div class="block"><h2>What people say</h2>${s.takes.length?`<div class="takes">${[['for','In favour'],['against','Critical']].map(([k,l])=>{const t=s.takes.filter(x=>x.side===k);return `<div><h3>${l}</h3>${t.length?`<ul>${t.map(x=>`<li>${esc(x.text)}<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.who)} ${I_OUT}</a></li>`).join('')}</ul>`:`<p class="mute" style="font-size:14px;padding-top:10px;border-top:1px solid var(--line)">Nothing substantive found.</p>`}</div>`}).join('')}</div><p class="small">Paraphrased from public discussion, with links. Opinions are the sources' own.</p>`:'<p class="mute">No substantive public discussion found yet.</p>'}</div>
     ${s.press.length?`<div class="block"><h2>Seen in</h2><ul class="press">${s.press.map(x=>`<li><a href="${esc(x.url)}" target="_blank" rel="noopener"><b>${esc(x.title)}</b><span>${esc(pmeta(x))}</span></a></li>`).join('')}</ul></div>`:''}
     <div class="facts"><span><b>${esc(s.setup||s.repo)}</b></span>${s.license?`<span>${esc(s.license)}</span>`:''}<span>${esc(s.tags.join(', '))}</span></div>
     <div class="block"><h2>About this setup</h2><p>${esc(s.about)}</p></div>
-    <div class="block"><h2>Install</h2>${s.safety.level==='caution'?`<p class="warn">This setup has an open security report. Read the Safety check above first.</p>`:''}${installHTML(s.install)}
+    <div class="block"><h2>Install</h2>${s.safety.level==='caution'?`<p class="warn">Marked Unsafe: this setup has an open security report. Read the Safety check above first.</p>`:''}${installHTML(s.install)}
       <p style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn ghost" data-add="p:${esc(s.handle)}" aria-pressed="${inStack('p:'+s.handle)}">${inStack('p:'+s.handle)?'In your stack':'Add to my stack'}</button><a class="btn ghost" href="#stack" style="text-decoration:none">View stack</a></p>
       <p style="margin-top:12px;font-size:15px"><a href="https://github.com/${esc(s.repo)}" target="_blank" rel="noopener">Read the source: ${esc(s.repo)}</a></p></div>
     <div class="block"><h2>What's inside</h2><ul class="skills">${s.skills.map(k=>`<li>${esc(k)}</li>`).join('')}</ul></div>
@@ -422,7 +445,7 @@ function stackView(){
 /* seen in: coverage across everyone, newest first */
 const TYPE={news:'Article',podcast:'Podcast',video:'Video',talk:'Talk',hn:'Hacker News',newsletter:'Newsletter',post:'Post'};
 const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-const EVR={independent:2,author:1,none:0},EVL={independent:'Tested independently',author:'Tested by the author',none:'No solid test yet'},EVS={independent:'Tested',author:'Author-tested',none:''},SFL={clear:'No known issues',review:'Read before installing',caution:'Open security report'};
+const EVR={independent:2,author:1,none:0},EVL={independent:'Tested independently',author:'Tested by the author',none:'No solid test yet'},EVS={independent:'Tested',author:'Author-tested',none:''},SFL={clear:'No known issues',review:'No known issues · read before installing',caution:'Unsafe'},SAFE=s=>s.safety.level==='caution'?'Unsafe':s.safety.level?'No known issues':'';
 const pmeta=x=>{const t=TYPE[x.type]||'Article';return [x.outlet,t===x.outlet?'':t,x.date?month(x.date):''].filter(Boolean).join(' · ')};
 const month=d=>d.length>4?MON[+d.slice(5,7)-1]+' '+d.slice(0,4):d;
 function drawFeed(){
@@ -437,9 +460,16 @@ function route(){
   if(i>=0){onHome=false;profile(i);return}
   if(h==='stack'){onHome=false;stackView();return}
   document.title='Borrowed setups';
-  const sec=['people','skills','news','directories','install','submit'].includes(h)?h:'';
+  const sec=['people','skills','news','directories','install','submit','legal'].includes(h)?h:'';
   if(!onHome){onHome=true;home(sec||undefined)}else if(sec){$(sec)?.scrollIntoView()}else window.scrollTo(0,0);
 }
+
+(()=>{const b=document.getElementById('theme'),root=document.documentElement,mq=matchMedia('(prefers-color-scheme: dark)');
+const SUN='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',MOON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>';
+const cur=()=>root.dataset.theme||(mq.matches?'dark':'light');
+const paint=()=>{const d=cur()==='dark';b.innerHTML=d?SUN:MOON;b.setAttribute('aria-label',d?'Switch to light theme':'Switch to dark theme');b.title=b.getAttribute('aria-label')};
+b.addEventListener('click',()=>{const n=cur()==='dark'?'light':'dark';root.dataset.theme=n;try{localStorage.setItem('bs-theme',n)}catch{}paint()});
+mq.addEventListener?.('change',paint);paint()})();
 
 function bindForm(){
   const v=id=>$(id).value.trim();
