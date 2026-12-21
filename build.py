@@ -24,7 +24,8 @@ REPO_URL = "https://github.com/evanedreo/borrowed-setups"
 TITLE = "Borrowed setups: Claude skills and setups from people worth learning from"
 DESC = ("A directory of credible people who publish Claude skills and Claude Code setups, across coding, design, "
         "writing, marketing, product and research. Each profile shows sourced credentials, evidence that the setup "
-        "helps, honest takes, a safety check and install commands.")
+        "helps, honest takes, a safety check and install commands. A free Claude Code plugin suggests a fitting setup "
+        "while you work.")
 EVL = {"independent": "Tested independently", "author": "Tested by the author", "none": "No solid test yet"}
 SFL = {"clear": "No known issues", "review": "No known issues (read before installing)", "caution": "Unsafe: open security report"}
 
@@ -203,6 +204,13 @@ def llms():
     for p in PEOPLE:
         ev = (p.get("evidence") or {}).get("level", "none")
         lines.append(f"- [{p['name']}: {p.get('setup', '')}]({url_for(p)}): {p.get('role', '')}. {p.get('about', '')} Evidence: {EVL[ev]}.")
+    lines += ["", "## Claude Code plugin", "",
+              "A free plugin (https://github.com/evanedreo/borrowed-setups-plugin) brings this directory into Claude Code. "
+              "When you ask Claude to do something a listed setup is built for, Claude finishes the task and adds one line "
+              "suggesting it. You can also ask directly, for example \"is there a skill for pitch decks?\". Matching runs on "
+              "your computer; it never suggests a setup with an open security report and never installs anything. Install: "
+              "`/plugin marketplace add evanedreo/borrowed-setups-plugin` then `/plugin install borrowed-setups@borrowed-setups`.",
+              f"Details: {BASE}#plugin"]
     lines += ["", "## Popular skills", ""]
     for k in SKILLS:
         lines.append(f"- {k['name']} (https://github.com/{k['repo']}): {k.get('about', '')}")

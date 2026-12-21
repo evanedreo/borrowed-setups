@@ -190,6 +190,14 @@ header nav a .n{display:inline-grid;place-items:center;min-width:20px;height:20p
 .ev.author{color:var(--ink);border-color:var(--mute)}
 .ev.caution{color:light-dark(#b42318,#ff9b8f);border-color:currentColor}
 .ev.review,.ev.clear{color:var(--mute);border-color:var(--line)}
+.plugband{display:flex;gap:20px;align-items:center;justify-content:space-between;margin:24px 0 4px;padding:18px 20px;border:1px solid var(--line);border-radius:14px;background:var(--soft)}
+.lead .plugband p{margin:0;max-width:none}
+.lead .plugband .pb-h{font-size:17px;font-weight:500;color:var(--ink);margin-bottom:8px}
+.pb-steps{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;color:var(--mute);counter-reset:s}
+.pb-steps li{counter-increment:s}.pb-steps li::before{content:counter(s) ". ";color:var(--ink);font-weight:500}
+.lead .plugband .pb-trust{margin-top:8px;font-size:13px}
+.plugband .btn{flex:none;text-decoration:none}
+@media (max-width:640px){.plugband{flex-direction:column;align-items:flex-start}.pb-steps{flex-direction:column}}
 .tipdemo{margin:14px 0;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:var(--soft);font-size:15px;max-width:62ch}
 .plugh{font-size:15px;font-weight:500;margin:22px 0 8px}
 .plugfacts{margin:16px 0 10px;padding-left:18px;color:var(--mute);font-size:15px;max-width:62ch;display:grid;gap:6px}.plugfacts code{font-size:13px}
@@ -234,6 +242,14 @@ header nav a .n{display:inline-grid;place-items:center;min-width:20px;height:20p
   <section class="lead col" id="people">
     <h1>Claude skills and setups from people worth learning from.</h1>
     <p>Designers, writers, marketers, founders and engineers: see the skills they rely on, why they're credible, and the one command to borrow their setup.</p>
+    <div class="plugband">
+      <div>
+        <p class="pb-h">Or let Claude suggest them while you work.</p>
+        <ol class="pb-steps"><li>Ask Claude Code to do something</li><li>Claude does it</li><li>If a setup here is built for that work, you get one line about it</li></ol>
+        <p class="pb-trust">Runs on your computer · never suggests Unsafe setups · installs nothing without you</p>
+      </div>
+      <a class="btn" href="#plugin">Get the plugin</a>
+    </div>
     <div class="tools">
       <label class="search" for="q"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="Search people or skills" autocomplete="off" aria-label="Search people or skills"></label>
       <select id="sort" aria-label="Sort people"><option value="stars">Most starred setup</option><option value="evidence">Best evidence it works</option><option value="followers">Most followers</option><option value="active">Most active on GitHub</option><option value="name">Name A–Z</option></select>
