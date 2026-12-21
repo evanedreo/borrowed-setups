@@ -1,0 +1,8 @@
+[
+  {"name":"skills.sh","url":"https://skills.sh","about":"The Agent Skills Directory, with the npx skills installer."},
+  {"name":"Anthropic official plugins","url":"https://github.com/anthropics/claude-plugins-official","about":"Anthropic’s marketplace, plus reviewed partner plugins."},
+  {"name":"Claude Marketplaces","url":"https://claudemarketplaces.com/","about":"Independent index of skills, plugins and MCP servers, sorted by installs."},
+  {"name":"SkillsClaude","url":"https://skillsclaude.org/skills","about":"Over 12,000 skills, with trust grades and source filters."},
+  {"name":"SkillNest","url":"https://skillnest.dev/","about":"Open-source skills from GitHub, with star and safety-scan filters."},
+  {"name":"Awesome Claude Code","url":"https://awesomeclaude.ai/awesome-claude-code","about":"A visual version of the awesome-claude-code list."}
+]

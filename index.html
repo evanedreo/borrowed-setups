@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Borrowed setups</title>
+<meta name="claude:search" content="A calm directory of credible people who publish Claude skills, across coding, design, writing, marketing, product, research and more. Browse profiles with sourced credentials, GitHub stats and press coverage, then build a stack of setups and copy one install script. Like a curated who-uses-what list or Read.cv for Claude Code setups.">
+<!--seo-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#111112);--ink:light-dark(#18181b,#ececee);--mute:light-dark(#6b6b72,#9a9aa2);
+--line:light-dark(#ececee,#232326);--soft:light-dark(#f6f6f7,#1a1a1c);--hover:light-dark(#f4f4f5,#1c1c1f);
+--sans:"Hanken Grotesk",system-ui,-apple-system,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+::selection{background:var(--ink);color:var(--bg)}
+a{color:inherit;text-decoration-color:var(--line);text-underline-offset:3px}
+a:hover{text-decoration-color:currentColor}
+h1,h2,h3{font-weight:500;margin:0;line-height:1.25;letter-spacing:-.01em}
+p{margin:0}
+code{font-family:var(--mono);font-size:13px;overflow-wrap:anywhere}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:6px}
+.col{max-width:760px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.mute{color:var(--mute)}
+.ico{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+header{padding:28px 0 0}
+header .col{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.mark{font-weight:600;text-decoration:none;display:flex;align-items:center;gap:10px}
+.mark i{width:22px;height:22px;border-radius:50%;background:var(--ink);display:block;position:relative}
+.mark i::after{content:"";position:absolute;inset:6px 6px 6px 9px;border-radius:50%;background:var(--bg)}
+header nav{display:flex;gap:4px;flex-wrap:wrap;font-size:15px}
+header nav a{text-decoration:none;color:var(--mute);padding:8px 10px;border-radius:8px}
+header nav a:hover{color:var(--ink);background:var(--hover)}
+
+section{padding:56px 0 0}
+.lead{padding-top:72px}
+.lead h1{font-size:clamp(26px,3.4vw,32px);max-width:22ch}
+.lead p{margin-top:12px;max-width:52ch;color:var(--mute);font-size:17px}
+
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:32px}
+.search{flex:1 1 260px;display:flex;align-items:center;gap:10px;height:44px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.search:focus-within{border-color:var(--mute)}
+.search input{flex:1;border:0;background:transparent;outline:none;font-size:16px;height:100%}
+.search .ico{color:var(--mute)}
+select{height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:0 34px 0 12px;font-size:15px;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236b6b72' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+.chips button{height:34px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:transparent;font-size:14px;color:var(--mute)}
+.chips button:hover{color:var(--ink)}
+.chips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+@media(pointer:coarse){.chips button{height:44px}}
+@media(max-width:560px){.chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent);padding-right:24px}.chips::-webkit-scrollbar{display:none}.chips button{flex:none}}
+
+.list{list-style:none;margin:20px 0 0;padding:0;border-top:1px solid var(--line)}
+.person a{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 10px;margin:0 -10px;text-decoration:none;border-radius:12px}
+.person a:hover{background:var(--hover)}
+.person+.person{border-top:1px solid var(--line)}
+.av{width:48px;height:48px;border-radius:50%;object-fit:cover;background:var(--soft);display:grid;place-items:center;font-weight:600;font-size:15px;color:var(--mute);box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+.who b{font-weight:500;display:block}
+.who span{display:block;color:var(--mute);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meta{text-align:right;font-size:14px;color:var(--mute);white-space:nowrap}
+.meta b{display:block;color:var(--ink);font-weight:500}
+.who em{display:none;font-style:normal;color:var(--mute);font-size:13px}
+@media(max-width:560px){.who em{display:block}}
+.cred{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.cred li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:10px;align-items:start}
+.cred li .ico{margin-top:4px;color:var(--mute)}
+.cred a{color:var(--mute);font-size:14px;white-space:nowrap}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:16px}
+.stats div{background:var(--bg);padding:14px 16px}
+.stats b{display:block;font-size:22px;font-weight:500;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.stats span{font-size:13px;color:var(--mute)}
+.reset{display:inline-flex;align-items:center;height:44px;margin-left:6px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--ink);font:inherit;font-size:14px}
+.reset:hover{border-color:var(--mute)}
+.small{font-size:13px;color:var(--mute);margin-top:10px}
+.more{margin-top:16px;height:44px;padding:0 18px;border:1px solid var(--line);border-radius:10px;background:transparent;font-size:15px}
+.more:hover{background:var(--hover)}
+.empty{padding:28px 0;color:var(--mute)}
+.count{font-size:14px;color:var(--mute);margin-top:18px}
+
+.h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.h h2{font-size:20px}
+.h p{color:var(--mute);font-size:15px}
+.rows{border-top:1px solid var(--line);margin-top:14px}
+.row{padding:16px 0;border-bottom:1px solid var(--line);display:grid;gap:8px}
+.row .top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.row .top code{font-size:14px;color:var(--ink)}
+.from{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--mute);text-decoration:none}
+.from img,.from .av{width:20px;height:20px;font-size:10px}
+.row p{font-size:15px;color:var(--mute)}
+.dir{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:center;text-decoration:none;padding:14px 0;border-bottom:1px solid var(--line)}
+.dir b{font-weight:500}.dir span{color:var(--mute);font-size:15px;grid-column:1}.dir .ico{grid-row:1/3;grid-column:2;color:var(--mute)}
+.dir:hover b{text-decoration:underline;text-underline-offset:3px}
+
+.cmd{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;background:var(--soft);padding:4px 4px 4px 12px}
+.cmd code{flex:1;padding:6px 0;white-space:pre-wrap}
+.cmd button{flex:none;height:36px;min-width:64px;border:0;border-radius:7px;background:var(--bg);box-shadow:0 0 0 1px var(--line);font-size:13px;font-weight:500;display:flex;align-items:center;justify-content:center;gap:6px;padding:0 10px}
+.cmd button:hover{box-shadow:0 0 0 1px var(--mute)}
+@media(pointer:coarse){.cmd button{height:44px}}
+
+.note{margin-top:22px;padding:14px 16px;border-radius:12px;background:var(--soft);font-size:15px;color:var(--mute)}
+.note b{color:var(--ink);font-weight:500}
+
+form{display:grid;gap:14px;margin-top:18px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;padding:3px;gap:3px;justify-self:start}
+.seg button{height:38px;padding:0 14px;border:0;border-radius:7px;background:transparent;font-size:14px;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+label{display:grid;gap:6px;font-size:14px;font-weight:500}
+label input,label textarea{font-size:16px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:10px 12px;min-height:44px;font-weight:400}
+label textarea{min-height:84px;resize:vertical}
+label input:focus,label textarea:focus{outline:none;border-color:var(--mute)}
+::placeholder{color:#8a8a91;opacity:1}
+.btn{justify-self:start;height:44px;padding:0 18px;border:0;border-radius:10px;background:var(--ink);color:var(--bg);font-weight:500;display:inline-flex;align-items:center;gap:8px}
+.btn.alt{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line);text-decoration:none}.btn.alt:hover{background:var(--hover)}
+.out{margin:0;border:1px solid var(--line);border-radius:10px;background:var(--soft);padding:14px;font:13px/1.6 var(--mono);white-space:pre-wrap;color:var(--mute)}
+
+footer{padding:72px 0 48px;color:var(--mute);font-size:14px}
+footer .col{display:grid;gap:6px;border-top:1px solid var(--line);padding-top:20px}
+
+/* profile view */
+.back{display:inline-flex;align-items:center;gap:6px;color:var(--mute);text-decoration:none;font-size:15px;padding:8px 0;margin-top:48px}
+.back:hover{color:var(--ink)}
+.prof{display:flex;gap:20px;align-items:center;margin-top:24px;flex-wrap:wrap}
+.prof .av{width:88px;height:88px;font-size:26px}
+.prof h1{font-size:clamp(26px,3.4vw,32px)}
+.prof .role{color:var(--mute);margin-top:2px}
+.prof .links{display:flex;gap:16px;flex-wrap:wrap;margin-top:8px;font-size:15px}
+.prof .links a{display:inline-flex;align-items:center;gap:5px}
+.facts{display:flex;gap:6px 22px;flex-wrap:wrap;margin-top:28px;padding:14px 0;border-block:1px solid var(--line);font-size:14px;color:var(--mute)}
+.facts b{color:var(--ink);font-weight:500;margin-right:4px}
+.block{margin-top:36px}
+.block h2{font-size:15px;font-weight:600;margin-bottom:12px}
+.block p{max-width:60ch}
+.cmds{display:grid;gap:8px}
+.skills{list-style:none;margin:0;padding:0;columns:2 220px;column-gap:28px}
+.skills li{break-inside:avoid;padding:7px 0;border-bottom:1px solid var(--line);font:14px var(--mono)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:48px;padding-top:18px;border-top:1px solid var(--line)}
+.pager a{display:flex;align-items:center;gap:10px;text-decoration:none;padding:8px 0}
+.pager a .av{width:28px;height:28px;font-size:11px}
+.pager small{display:block;color:var(--mute);font-size:13px}
+.pager a:last-child{text-align:right;flex-direction:row-reverse}
+
+.person{display:flex;align-items:center;gap:6px}
+.person a{flex:1}
+.add{flex:none;width:36px;height:36px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--mute);display:grid;place-items:center;padding:0}
+.add:hover{color:var(--ink);border-color:var(--mute)}
+.add[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.add .ico{width:16px;height:16px}
+@media(pointer:coarse){.add{width:44px;height:44px}}
+header nav a.stk{color:var(--ink)}
+header nav a .n{display:inline-grid;place-items:center;min-width:20px;height:20px;margin-left:6px;padding:0 6px;border-radius:999px;background:var(--ink);color:var(--bg);font-size:12px;font-variant-numeric:tabular-nums}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:0 0 0 1px var(--line)}
+.btn.ghost:hover{box-shadow:0 0 0 1px var(--mute)}
+.btn[aria-pressed=true]{background:var(--soft);color:var(--ink);box-shadow:0 0 0 1px var(--line)}
+.route+.route{margin-top:16px}
+.route h3{font-size:14px;font-weight:500;margin:0 0 8px;color:var(--mute)}
+.route .cmds{display:grid;gap:8px}
+.press{list-style:none;margin:0;padding:0}
+.press li+li{border-top:1px solid var(--line)}
+.press a{display:grid;gap:2px;padding:12px 0;text-decoration:none}
+.press a b{font-weight:500;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.press a:hover b{text-decoration-color:currentColor}
+.press span{font-size:13px;color:var(--mute)}
+.feed .item{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;padding:14px 0;border-top:1px solid var(--line);text-decoration:none}
+.feed .item .av{width:28px;height:28px;font-size:11px;margin-top:2px}
+.feed .item b{display:block;font-weight:500}
+.feed .item span{font-size:13px;color:var(--mute)}
+.feed .item:hover b{text-decoration:underline;text-underline-offset:3px}
+.srow{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.srow .av{width:36px;height:36px;font-size:12px}
+.srow div{flex:1}
+.srow b{display:block;font-weight:500}
+.srow span{font-size:13px;color:var(--mute)}
+.script{margin:0;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--soft);font:13px/1.6 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+.row .top .add{margin-left:auto}
+.ev{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:500;white-space:nowrap;border:1px solid var(--line);color:var(--mute)}
+.ev.independent{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.ev.author{color:var(--ink);border-color:var(--mute)}
+.meta .ev{display:flex;width:fit-content;height:20px;padding:0 8px;font-size:11px;margin:4px 0 0 auto}
+.evhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.evsrc{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px;font-size:14px}
+.evsrc a{color:var(--mute)}
+.takes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px}
+.takes h3{font-size:14px;font-weight:500;margin:0 0 8px;color:var(--mute)}
+.takes ul{list-style:none;margin:0;padding:0}
+.takes li{padding:10px 0;border-top:1px solid var(--line)}
+.takes li a{display:block;font-size:13px;color:var(--mute);margin-top:4px}
+[hidden]{display:none!important}
+@media(max-width:560px){.meta{display:none}.person a{grid-template-columns:48px minmax(0,1fr)}.lead{padding-top:48px}}
+@media(prefers-reduced-motion:no-preference){#view{animation:fade .35s cubic-bezier(.16,1,.3,1)}@keyframes fade{from{opacity:0;transform:translateY(6px)}}}
+</style>
+</head>
+<body>
+<header>
+  <div class="col">
+    <a class="mark" href="#"><i aria-hidden="true"></i>Borrowed setups</a>
+    <nav aria-label="Sections"><a href="#people">People</a><a href="#skills">Skills</a><a href="#news">News</a><a href="#submit">Submit</a><a href="#stack" class="stk" id="navstack">Stack<span class="n" id="navn" hidden></span></a></nav>
+  </div>
+</header>
+
+<main id="view"><!--crawl--></main>
+
+<footer>
+  <div class="col">
+    <span>Borrowed setups is an independent directory, not affiliated with Anthropic or anyone listed. Being listed is not an endorsement.</span>
+    <span>Each setup belongs to its author; follow its license. Photos are each person's public GitHub avatar. Records checked December 2026; star counts are approximate.</span>
+  </div>
+</footer>
+
+<template id="home">
+  <section class="lead col" id="people">
+    <h1>Claude skills and setups from people worth learning from.</h1>
+    <p>Designers, writers, marketers, founders and engineers: see the skills they rely on, why they're credible, and the one command to borrow their setup.</p>
+    <div class="tools">
+      <label class="search" for="q"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="Search people or skills" autocomplete="off" aria-label="Search people or skills"></label>
+      <select id="sort" aria-label="Sort people"><option value="stars">Most starred setup</option><option value="evidence">Best evidence it works</option><option value="followers">Most followers</option><option value="active">Most active on GitHub</option><option value="name">Name A–Z</option></select>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="Filter by field"></div>
+    <p class="count" id="count"></p>
+    <ul class="list" id="list"></ul>
+    <button class="more" type="button" id="more" hidden>Show more people</button>
+  </section>
+
+  <section class="col" id="skills">
+    <div class="h"><h2>Popular skills</h2><p>Worth taking on their own.</p></div>
+    <div class="rows" id="skilllist"></div>
+  </section>
+
+  <section class="col" id="news">
+    <div class="h"><h2>In the news</h2><p>Press, podcasts and posts about the people listed here.</p></div>
+    <div class="feed" id="feed"></div>
+    <button class="more" type="button" id="feedmore" hidden>Show all coverage</button>
+  </section>
+
+  <section class="col" id="directories">
+    <div class="h"><h2>Larger directories</h2><p>Indexed by skill, not by person.</p></div>
+    <div class="rows" id="dirlist" style="border-top:1px solid var(--line)"></div>
+  </section>
+
+  <section class="col" id="install">
+    <div class="h"><h2>How setups install</h2><p>Each profile shows the command from its README.</p></div>
+    <div class="rows" id="steps"></div>
+    <p class="note"><b>Read before you install.</b> A skill is a set of instructions Claude follows, and some setups run scripts or update themselves. Skim the repo first and install only what you trust.</p>
+  </section>
+
+  <section class="col" id="submit">
+    <div class="h"><h2>Submit or remove a listing</h2></div>
+    <p class="mute" style="max-width:60ch;margin-bottom:10px"><b style="color:var(--ink);font-weight:500">Who gets listed:</b> people with a track record anyone can check: a leading role at a well-known company or project, 10k+ GitHub followers, or a setup with 10k+ stars. Every claim links to its source.</p>
+    <p class="mute" style="max-width:60ch">Suggest a public setup, or, if you're listed and would rather not be, ask to be taken down. Fill this in, then open it as a GitHub issue (it's public) or copy the entry.</p>
+    <form id="form">
+      <div class="seg" role="group" aria-label="Request type"><button type="button" data-kind="add" aria-pressed="true">Suggest a setup</button><button type="button" data-kind="remove" aria-pressed="false">Remove a listing</button></div>
+      <label for="f-name">Person's name<input id="f-name" placeholder="Ada Lovelace"></label>
+      <label for="f-repo">GitHub repo<input id="f-repo" placeholder="owner/repo"></label>
+      <label for="f-cmd" id="l-cmd">Install command from the README<input id="f-cmd" placeholder="/plugin marketplace add owner/repo"></label>
+      <label for="f-why"><span id="l-why">Why they're credible, with links</span><textarea id="f-why" placeholder="One or two sentences"></textarea></label>
+      <pre class="out" id="out" aria-live="polite"></pre>
+      <button class="btn" type="submit" id="f-copy"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Copy entry</span></button>
+      <a class="btn alt" id="f-issue" target="_blank" rel="noopener" href="https://github.com/evanedreo/borrowed-setups/issues/new">Open as GitHub issue</a>
+    </form>
+  </section>
+</template>
+
+<script>
+{
+let SETUPS=[],SKILLS=[],DIRS=[];
+const STEPS=[
+ {title:'Plugin marketplace',desc:'The most common route. Add the author’s marketplace inside Claude Code, then install the plugin from it.',cmd:'/plugin marketplace add owner/repo'},
+ {title:'Skills CLI',desc:'Works across many coding agents. Add a whole repo, or one skill with --skill.',cmd:'npx skills add owner/repo'},
+ {title:'Tell your agent',desc:'Some setups, like gstack and noodle, ask you to paste the repo link into Claude Code and let it follow the install guide.',cmd:'Install gstack from https://github.com/garrytan/gstack'}
+];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const initials=n=>n.split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase();
+const avatar=(s,cls='av')=>s.avatar?`<img class="${cls}" src="${esc(s.avatar)}" alt="" loading="lazy" decoding="async" data-i="${esc(initials(s.name))}">`:`<span class="${cls}" aria-hidden="true">${esc(initials(s.name))}</span>`;
+const fmt=n=>n>=1e4?(n/1e3).toFixed(1).replace(/\.0$/,'')+'k':n>=1e3?(n/1e3).toFixed(1).replace(/\.0$/,'')+'k':String(n);
+const I_CHECK='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+const num=v=>{const m=String(v||'').match(/([\d.]+)\s*k?/i);return m?parseFloat(m[1])*(/k/i.test(v)?1000:1):0};
+const I_COPY='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>';
+const I_OUT='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>';
+const I_BACK='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
+const cmdBox=c=>`<div class="cmd"><code>${esc(c)}</code><button type="button" data-copy="${esc(c)}">${I_COPY}<span>Copy</span></button></div>`;
+const PAGE=20;
+const st={q:'',tag:'All',sort:'stars',shown:PAGE,kind:'add',f:null};
+const H=window.claude?.hot;H?.snapshot?.(()=>({kind:st.kind,f:st.f,stack}));
+
+/* image fallback: swap a failed avatar for initials */
+document.addEventListener('error',e=>{const t=e.target;if(t.tagName==='IMG'&&t.dataset.i){const s=document.createElement('span');s.className=t.className;s.setAttribute('aria-hidden','true');s.textContent=t.dataset.i;t.replaceWith(s)}},true);
+
+function people(){
+  const q=st.q;
+  let l=SETUPS.filter(s=>(st.tag==='All'||s.field===st.tag)&&(!q||[s.name,s.handle,s.role,s.about,s.repo,s.setup,...s.skills].join(' ').toLowerCase().includes(q)));
+  const by={name:(a,b)=>a.name.localeCompare(b.name),followers:(a,b)=>(b.stats.followers||0)-(a.stats.followers||0),active:(a,b)=>(b.stats.contributions||0)-(a.stats.contributions||0),stars:(a,b)=>num(b.stars)-num(a.stars),evidence:(a,b)=>(EVR[b.evidence.level]-EVR[a.evidence.level])||(num(b.stars)-num(a.stars))};
+  return l.sort(by[st.sort]||by.stars);
+}
+function drawList(){
+  const l=people(),vis=l.slice(0,st.shown);
+  $('list').innerHTML=vis.length?vis.map(s=>`<li class="person"><a href="#${esc(s.handle)}">${avatar(s)}
+    <span class="who"><b>${esc(s.name)}</b><span>${esc(s.role)}</span>${s.stats.followers?`<em>${fmt(s.stats.followers)} followers · ${esc(s.setup)}${s.evidence.level!=='none'?' · '+EVS[s.evidence.level]:''}</em>`:''}</span>
+    <span class="meta"><b>${esc(s.setup||'')}</b>${s.stats.followers?fmt(s.stats.followers)+' followers':''}${s.evidence.level!=='none'?`<i class="ev ${s.evidence.level}" style="font-style:normal">${EVS[s.evidence.level]}</i>`:''}</span></a>${addBtn('p:'+s.handle,s.name)}</li>`).join(''):`<li class="empty">${SETUPS.length?`No one matches${st.q?` “${esc(st.q)}”`:''}${st.tag!=='All'?` in ${esc(st.tag)}`:''}. <button type="button" class="reset" id="reset">Show everyone</button>`:'No people loaded. Reload the page to try again.'}</li>`;
+  $('reset')?.addEventListener('click',()=>{st.q='';st.tag='All';st.shown=PAGE;$('q').value='';document.querySelectorAll('[data-tag]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tag==='All'));drawList()});
+  $('count').textContent=`${l.length} ${l.length===1?'person':'people'}${st.tag!=='All'?' · '+st.tag:''}`;
+  $('more').hidden=l.length<=st.shown;
+  drawSkills();
+}
+function drawSkills(){
+  const q=st.q,by=r=>SETUPS.find(s=>s.repo===r);
+  const l=SKILLS.filter(s=>{const p=by(s.repo);return !q||[s.name,s.repo,s.about,p?.name].join(' ').toLowerCase().includes(q)});
+  $('skilllist').innerHTML=l.length?l.map(s=>{const p=by(s.repo);return `<div class="row"><div class="top"><code>${esc(s.name)}</code>${p?`<a class="from" href="#${esc(p.handle)}">${avatar(p)}${esc(p.name)}</a>`:`<span class="from">${esc(s.repo)}</span>`}${s.install.length?addBtn('k:'+s.name,s.name):''}</div><p>${esc(s.about)}</p>${s.install.length?cmdBox(s.install.join('\n')):''}</div>`}).join(''):`<p class="empty">No skills match “${esc(q)}”.</p>`;
+}
+function home(scrollTo){
+  $('view').innerHTML=$('home').innerHTML;
+  const ORDER=['Coding','Design','Writing','Marketing','Product','Research','Slides & media','Productivity','AI & data','Science','Security'],fs=[...new Set(SETUPS.map(s=>s.field))].sort((a,b)=>((ORDER.indexOf(a)+1)||99)-((ORDER.indexOf(b)+1)||99));
+  const tags=['All',...fs];if(!tags.includes(st.tag))st.tag='All';
+  $('chips').innerHTML=tags.map(t=>`<button type="button" data-tag="${esc(t)}" aria-pressed="${t===st.tag}">${esc(t)}</button>`).join('');
+  $('q').value=st.q;$('sort').value=st.sort;
+  $('dirlist').innerHTML=DIRS.map(d=>`<a class="dir" href="${esc(d.url)}" target="_blank" rel="noopener"><b>${esc(d.name)}</b><span>${esc(d.desc)}</span>${I_OUT}</a>`).join('');
+  $('steps').innerHTML=STEPS.map(s=>`<div class="row"><div class="top"><b style="font-weight:500">${esc(s.title)}</b></div><p>${esc(s.desc)}</p>${cmdBox(s.cmd)}</div>`).join('');
+  $('q').addEventListener('input',e=>{st.q=e.target.value.trim().toLowerCase();st.shown=PAGE;drawList()});
+  $('sort').addEventListener('change',e=>{st.sort=e.target.value;drawList()});
+  $('more').addEventListener('click',()=>{st.shown+=PAGE;drawList()});
+  bindForm();drawList();drawFeed();
+  $('feedmore').addEventListener('click',()=>{feedAll=true;drawFeed()});
+  if(scrollTo){const el=$(scrollTo);el&&el.scrollIntoView()}else scrollTo===null||window.scrollTo(0,0);
+}
+function profile(i){
+  const s=SETUPS[i],l=people(),k=l.indexOf(s),list=k<0?SETUPS:l,p=list[(list.indexOf(s)-1+list.length)%list.length],n=list[(list.indexOf(s)+1)%list.length];
+  $('view').innerHTML=`<div class="col">
+    <a class="back" href="#people">${I_BACK}All people</a>
+    <div class="prof">${avatar(s)}<div><h1>${esc(s.name)}</h1><p class="role">${esc(s.role)}</p>
+      <div class="links"><a href="https://github.com/${esc(s.handle)}" target="_blank" rel="noopener">github.com/${esc(s.handle)} ${I_OUT}</a>${s.links.map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ${I_OUT}</a>`).join('')}</div></div></div>
+    <div class="block"><h2>Why they're worth learning from</h2>${s.credentials.length?`<ul class="cred">${s.credentials.map(c=>`<li>${I_CHECK}<span>${esc(c.text)} ${c.url?`<a href="${esc(c.url)}" target="_blank" rel="noopener">Source</a>`:''}</span></li>`).join('')}</ul>`:'<p class="mute">No credentials recorded yet.</p>'}
+      <div class="stats">${s.stats.followers?`<div><b>${fmt(s.stats.followers)}</b><span>GitHub followers</span></div>`:''}${s.stats.contributions?`<div><b>${fmt(Math.round(s.stats.contributions/12))}</b><span>contributions a month</span></div>`:''}${s.stars?`<div><b>${esc(s.stars)}</b><span>stars on this setup</span></div>`:''}${s.stats.since?`<div><b>${esc(s.stats.since)}</b><span>on GitHub since</span></div>`:''}</div>
+      <p class="small">GitHub figures checked ${esc(s.checked||'recently')}. Contributions are GitHub's count for the past year, averaged per month, and include private contributions GitHub reports.</p></div>
+    <div class="block"><h2>Does it help?</h2><div class="evhead"><span class="ev ${s.evidence.level}">${EVL[s.evidence.level]}</span></div><p>${esc(s.evidence.summary||'No published test of whether it improves results.')}</p>${s.evidence.items.length?`<ul class="evsrc">${s.evidence.items.map(x=>`<li><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.text)} ${I_OUT}</a></li>`).join('')}</ul>`:''}<p class="small">Stars and followers show popularity, not whether a setup makes Claude better. Independent tests count most; an author's own tests count less.</p></div>
+    <div class="block"><h2>What people say</h2>${s.takes.length?`<div class="takes">${[['for','In favour'],['against','Critical']].map(([k,l])=>{const t=s.takes.filter(x=>x.side===k);return `<div><h3>${l}</h3>${t.length?`<ul>${t.map(x=>`<li>${esc(x.text)}<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.who)} ${I_OUT}</a></li>`).join('')}</ul>`:`<p class="mute" style="font-size:14px;padding-top:10px;border-top:1px solid var(--line)">Nothing substantive found.</p>`}</div>`}).join('')}</div><p class="small">Paraphrased from public discussion, with links. Opinions are the sources' own.</p>`:'<p class="mute">No substantive public discussion found yet.</p>'}</div>
+    ${s.press.length?`<div class="block"><h2>Seen in</h2><ul class="press">${s.press.map(x=>`<li><a href="${esc(x.url)}" target="_blank" rel="noopener"><b>${esc(x.title)}</b><span>${esc(pmeta(x))}</span></a></li>`).join('')}</ul></div>`:''}
+    <div class="facts"><span><b>${esc(s.setup||s.repo)}</b></span>${s.license?`<span>${esc(s.license)}</span>`:''}<span>${esc(s.tags.join(', '))}</span></div>
+    <div class="block"><h2>About this setup</h2><p>${esc(s.about)}</p></div>
+    <div class="block"><h2>Install</h2>${installHTML(s.install)}
+      <p style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn ghost" data-add="p:${esc(s.handle)}" aria-pressed="${inStack('p:'+s.handle)}">${inStack('p:'+s.handle)?'In your stack':'Add to my stack'}</button><a class="btn ghost" href="#stack" style="text-decoration:none">View stack</a></p>
+      <p style="margin-top:12px;font-size:15px"><a href="https://github.com/${esc(s.repo)}" target="_blank" rel="noopener">Read the source: ${esc(s.repo)}</a></p></div>
+    <div class="block"><h2>What's inside</h2><ul class="skills">${s.skills.map(k=>`<li>${esc(k)}</li>`).join('')}</ul></div>
+    <p class="note"><b>Read before you install.</b> Skills are instructions Claude follows. Skim the repo and any setup scripts first.</p>
+    <nav class="pager" aria-label="More people"><a href="#${esc(p.handle)}">${avatar(p)}<span><small>Previous</small>${esc(p.name)}</span></a><a href="#${esc(n.handle)}">${avatar(n)}<span><small>Next</small>${esc(n.name)}</span></a></nav>
+  </div>`;
+  document.title=`${s.name} · Borrowed setups`;window.scrollTo(0,0);
+}
+/* stack: setups and skills a viewer picks, kept in this browser */
+let stack=[],feedAll=false;
+try{const v=JSON.parse(localStorage.getItem('bs-stack')||'[]');if(Array.isArray(v))stack=v.filter(x=>typeof x==='string')}catch{}
+const saveStack=()=>{try{localStorage.setItem('bs-stack',JSON.stringify(stack))}catch{}paintStack()};
+const inStack=id=>stack.includes(id);
+const I_PLUS='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
+const addBtn=(id,name)=>`<button type="button" class="add" data-add="${esc(id)}" aria-pressed="${inStack(id)}" aria-label="${inStack(id)?'Remove '+esc(name)+' from':'Add '+esc(name)+' to'} your stack" title="${inStack(id)?'In your stack':'Add to your stack'}">${inStack(id)?I_CHECK:I_PLUS}</button>`;
+function itemOf(id){
+  const [k,v]=[id.slice(0,2),id.slice(2)];
+  if(k==='p:'){const s=SETUPS.find(x=>x.handle===v);return s&&{id,name:s.name,sub:s.setup,person:s,repo:s.repo,install:s.install}}
+  if(k==='k:'){const s=SKILLS.find(x=>x.name===v);if(!s)return null;const p=SETUPS.find(x=>x.repo===s.repo);return {id,name:s.name,sub:p?'Skill by '+p.name:s.repo,person:p,repo:s.repo,install:s.install}}
+  return null;
+}
+function paintStack(){
+  const n=$('navn');if(n){n.textContent=stack.length;n.hidden=!stack.length}
+  document.querySelectorAll('[data-add]').forEach(b=>{const on=inStack(b.dataset.add);b.setAttribute('aria-pressed',on);
+    if(b.classList.contains('add')){b.innerHTML=on?I_CHECK:I_PLUS;b.title=on?'In your stack':'Add to your stack'}else b.textContent=on?'In your stack':'Add to my stack'});
+}
+function toggleStack(id){stack=inStack(id)?stack.filter(x=>x!==id):[...stack,id];saveStack()}
+/* install routes: a README often offers several ways; group them so people pick one */
+function routesOf(cmds){
+  const plug=cmds.filter(c=>/^(\/plugin|claude plugin)\b/.test(c)),npx=cmds.filter(c=>/^npx\b/.test(c)),prompt=cmds.filter(c=>/^[A-Z][a-z]+ /.test(c)),rest=cmds.filter(c=>!plug.includes(c)&&!npx.includes(c)&&!prompt.includes(c));
+  const r=[];
+  if(plug.length)r.push({kind:'plugin',label:plug[0].startsWith('/')?'In Claude Code':'In your terminal, with the Claude Code CLI',cmds:plug});
+  npx.forEach(c=>r.push({kind:'npx',label:'In your terminal, with npx',cmds:[c]}));
+  if(rest.length)r.push({kind:'shell',label:'In your terminal',cmds:rest});
+  if(prompt.length)r.push({kind:'prompt',label:'Paste into Claude Code',cmds:prompt});
+  return r;
+}
+function installHTML(cmds){
+  if(!cmds.length)return '<p class="mute">No one-line install. Browse the repo and take what you need.</p>';
+  const r=routesOf(cmds);
+  return `${r.length>1?'<p class="mute" style="font-size:14px;margin-bottom:10px">Pick one way to install.</p>':''}${r.map(x=>`<div class="route"><h3>${esc(x.label)}${x.cmds.length>1?', in order':''}</h3><div class="cmds">${x.cmds.map(cmdBox).join('')}</div></div>`).join('')}`;
+}
+function scriptFor(items){
+  const out=['# Borrowed setups: my stack','# Run in your terminal. Read each repo before installing.',''],seen=new Set(),repos=new Map(),manual=[];
+  for(const it of items){
+    const key=it.repo.toLowerCase();if(repos.has(key)){out.push(`# ${it.name}: already included with ${repos.get(key)}`,'');continue}
+    repos.set(key,it.name);
+    const r=routesOf(it.install),pick=r.find(x=>x.kind==='plugin'&&x.cmds.some(c=>/ install /.test(c)))||r.find(x=>x.kind==='npx')||r.find(x=>x.kind==='plugin')||r.find(x=>x.kind==='shell');
+    if(!pick){manual.push(it);continue}
+    out.push(`# ${it.name}${it.sub?' ('+it.sub+')':''}`);
+    for(let c of pick.cmds){c=c.replace(/^\/plugin /,'claude plugin ');if(!seen.has(c)){seen.add(c);out.push(c)}}
+    out.push('');
+  }
+  if(manual.length){out.push('# No terminal command for these:');manual.forEach(it=>out.push(`#   ${it.name}: ${it.install[0]?it.install[0]:'see https://github.com/'+it.repo}`))}
+  return out.join('\n').trim();
+}
+function stackView(){
+  const items=stack.map(itemOf).filter(Boolean),script=items.length?scriptFor(items):'';
+  $('view').innerHTML=`<div class="col">
+    <a class="back" href="#people">${I_BACK}All people</a>
+    <section style="padding-top:8px"><h1 style="font-size:clamp(28px,4vw,40px);line-height:1.1;letter-spacing:-.02em;font-weight:500;margin:0">Your stack</h1>
+    <p class="mute" style="margin-top:8px;max-width:60ch">Pick setups and skills from anyone listed, then copy one script that installs them all. Your picks stay in this browser.</p></section>
+    ${items.length?`<div class="block"><h2>${items.length} ${items.length===1?'pick':'picks'}</h2>${items.map(it=>`<div class="srow">${it.person?avatar(it.person):'<span class="av" aria-hidden="true">'+esc(initials(it.name))+'</span>'}<div><b>${esc(it.name)}</b><span>${esc(it.sub||it.repo)}</span></div><button type="button" class="btn ghost" data-rm="${esc(it.id)}" aria-label="Remove ${esc(it.name)}">Remove</button></div>`).join('')}</div>
+    <div class="block"><h2>Install script</h2><p class="mute" style="font-size:14px;margin-bottom:10px">One install route per pick. Claude Code's /plugin commands are written as their <code>claude plugin</code> terminal equivalents, and repeated commands appear once.</p>
+      <pre class="script" id="script">${esc(script)}</pre>
+      <p style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn" data-copy="${esc(script)}">${I_COPY}<span>Copy</span></button><button type="button" class="btn ghost" id="clearstack">Clear stack</button></p></div>
+    <p class="note"><b>Read before you install.</b> Every pick is someone else's instructions for Claude. Skim each repo, and its setup scripts, first.</p>`
+    :`<div class="block"><p class="empty" style="padding:0">Nothing here yet. Press ${I_PLUS} next to a person or skill, or “Add to my stack” on a profile.</p><p style="margin-top:14px"><a class="btn" href="#people" style="text-decoration:none">Browse people</a></p></div>`}
+  </div>`;
+  document.title='Your stack · Borrowed setups';window.scrollTo(0,0);paintStack();
+}
+/* seen in: coverage across everyone, newest first */
+const TYPE={news:'Article',podcast:'Podcast',video:'Video',talk:'Talk',hn:'Hacker News',newsletter:'Newsletter',post:'Post'};
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const EVR={independent:2,author:1,none:0},EVL={independent:'Tested independently',author:'Tested by the author',none:'No solid test yet'},EVS={independent:'Tested',author:'Author-tested',none:''};
+const pmeta=x=>{const t=TYPE[x.type]||'Article';return [x.outlet,t===x.outlet?'':t,x.date?month(x.date):''].filter(Boolean).join(' · ')};
+const month=d=>d.length>4?MON[+d.slice(5,7)-1]+' '+d.slice(0,4):d;
+function drawFeed(){
+  const all=SETUPS.flatMap(s=>s.press.map(x=>({...x,s}))).sort((a,b)=>b.date.localeCompare(a.date)),vis=feedAll?all:all.slice(0,10);
+  $('feed').innerHTML=all.length?vis.map(x=>`<a class="item" href="${esc(x.url)}" target="_blank" rel="noopener">${avatar(x.s)}<span style="display:block;color:var(--ink);font-size:16px"><b>${esc(x.title)}</b><span>${esc(x.s.name)} · ${esc(pmeta(x))}</span></span></a>`).join(''):'<p class="empty">No coverage recorded yet.</p>';
+  $('feedmore').hidden=feedAll||all.length<=10;
+  if(!all.length)$('news').hidden=true;
+}
+let onHome=false;
+function route(){
+  const h=location.hash.slice(1),i=SETUPS.findIndex(s=>s.handle===h);
+  if(i>=0){onHome=false;profile(i);return}
+  if(h==='stack'){onHome=false;stackView();return}
+  document.title='Borrowed setups';
+  const sec=['people','skills','news','directories','install','submit'].includes(h)?h:'';
+  if(!onHome){onHome=true;home(sec||undefined)}else if(sec){$(sec)?.scrollIntoView()}else window.scrollTo(0,0);
+}
+
+function bindForm(){
+  const v=id=>$(id).value.trim();
+  const entry=()=>JSON.stringify(st.kind==='add'?{type:'suggest',name:v('f-name')||'Name',repo:v('f-repo')||'owner/repo',cmd:v('f-cmd'),why:v('f-why')}:{type:'remove',name:v('f-name')||'Name',repo:v('f-repo')||'owner/repo',note:v('f-why')},null,2);
+  const show=()=>{$('out').textContent=entry();const t=(st.kind==='add'?'Suggest: ':'Remove: ')+(v('f-name')||'listing');$('f-issue').href='https://github.com/evanedreo/borrowed-setups/issues/new?title='+encodeURIComponent(t)+'&body='+encodeURIComponent('```json\n'+entry()+'\n```')};
+  const setKind=k=>{st.kind=k;document.querySelectorAll('[data-kind]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.kind===k));$('l-cmd').hidden=k!=='add';$('l-why').textContent=k==='add'?"Why they're credible, with links":'Anything we should know (optional)';show()};
+  document.querySelectorAll('[data-kind]').forEach(b=>b.addEventListener('click',()=>setKind(b.dataset.kind)));
+  $('form').addEventListener('input',show);
+  $('form').addEventListener('submit',async e=>{e.preventDefault();const sp=$('f-copy').querySelector('span');try{await navigator.clipboard.writeText(entry());sp.textContent='Copied'}catch{sp.textContent='Select the entry to copy'}setTimeout(()=>sp.textContent='Copy entry',1800)});
+  setKind(st.kind);
+  if(st.f){for(const[k,v] of Object.entries(st.f)){const el=$(k);if(el&&typeof v==='string')el.value=v}show()}
+  $('form').addEventListener('input',()=>{st.f=Object.fromEntries(['f-name','f-repo','f-cmd','f-why'].map(i=>[i,$(i).value]))});
+}
+
+document.addEventListener('click',async e=>{
+  const c=e.target.closest('[data-copy]');
+  if(c){const sp=c.querySelector('span');try{await navigator.clipboard.writeText(c.dataset.copy);sp.textContent='Copied'}catch{sp.textContent='Select'}setTimeout(()=>sp.textContent='Copy',1600);return}
+  const a=e.target.closest('[data-add]');
+  if(a){toggleStack(a.dataset.add);return}
+  const rm=e.target.closest('[data-rm]');
+  if(rm){toggleStack(rm.dataset.rm);stackView();return}
+  if(e.target.closest('#clearstack')){stack=[];saveStack();stackView();return}
+  const t=e.target.closest('[data-tag]');
+  if(t){st.tag=t.dataset.tag;st.shown=PAGE;document.querySelectorAll('[data-tag]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tag===st.tag));drawList()}
+});
+addEventListener('hashchange',route);
+addEventListener('claude:export',e=>{
+  e.detail.setRows('#view',SETUPS.map(s=>({Person:s.name,GitHub:'https://github.com/'+s.handle,Who:s.role,Setup:s.setup||'',Credentials:s.credentials.map(c=>c.text).join('; '),Followers:s.stats.followers||'',About:s.about,Skills:s.skills.join(', '),Install:s.install.join(' then '),Repo:'https://github.com/'+s.repo,Stars:s.stars||'',Links:s.links.map(l=>l.url).join(' '),Evidence:EVL[s.evidence.level]+(s.evidence.summary?': '+s.evidence.summary:''),'What people say':s.takes.map(x=>(x.side==='for'?'For: ':'Against: ')+x.text+' ('+x.who+' '+x.url+')').join('; '),'Seen in':s.press.map(x=>x.outlet+': '+x.title+' '+x.url).join('; ')})));
+});
+/* data loading: people, skills and directories live in data/*.json */
+const clean=r=>({handle:String(r.handle||'').trim(),name:String(r.name||r.handle||''),role:String(r.role||''),setup:String(r.setup||''),repo:String(r.repo||''),stars:String(r.stars||''),license:String(r.license||''),tags:Array.isArray(r.tags)?r.tags.map(String):[],about:String(r.about||''),skills:Array.isArray(r.skills)?r.skills.map(String):[],install:Array.isArray(r.install)?r.install.map(String):(r.install?[String(r.install)]:[]),credentials:Array.isArray(r.credentials)?r.credentials.filter(c=>c&&c.text).map(c=>({text:String(c.text),url:/^https:\/\//.test(c.url||'')?c.url:''})):[],stats:{followers:+r.stats?.followers||0,contributions:+r.stats?.contributions||0,since:+r.stats?.since||0},checked:String(r.checked||''),field:String(r.field||'Coding'),evidence:{level:['independent','author'].includes(r.evidence?.level)?r.evidence.level:'none',summary:String(r.evidence?.summary||''),items:Array.isArray(r.evidence?.items)?r.evidence.items.filter(x=>x&&x.text&&/^https:\/\//.test(x.url||'')).map(x=>({text:String(x.text),url:x.url})):[]},takes:Array.isArray(r.takes)?r.takes.filter(x=>x&&x.text&&['for','against'].includes(x.side)&&/^https:\/\//.test(x.url||'')).map(x=>({side:x.side,text:String(x.text),who:String(x.who||'Source'),url:x.url})):[],links:Array.isArray(r.links)?r.links.filter(l=>l&&/^https:\/\//.test(l.url||'')).map(l=>({label:String(l.label||'Link'),url:l.url})):[],press:Array.isArray(r.press)?r.press.filter(x=>x&&x.title&&/^https:\/\//.test(x.url||'')).map(x=>({title:String(x.title),outlet:String(x.outlet||''),type:String(x.type||''),date:/^\d{4}(-\d{2})?$/.test(x.date||'')?x.date:'',url:x.url})).sort((a,b)=>b.date.localeCompare(a.date)):[],avatar:/^avatars\/[\w.-]+\.(png|jpe?g|webp|gif)$/i.test(r.avatar||'')?r.avatar:''});
+const getJSON=async f=>{const r=await fetch(f,{cache:'no-cache'});if(!r.ok)throw new Error(f+' '+r.status);return r.json()};
+$('view').innerHTML='<div class="col"><p class="empty" style="padding-top:96px">Loading people…</p></div>';
+const boot=d=>{if(d&&typeof d==='object'){if(d.kind==='add'||d.kind==='remove')st.kind=d.kind;if(d.f&&typeof d.f==='object')st.f=d.f;if(Array.isArray(d.stack))stack=d.stack.filter(x=>typeof x==='string')}};
+const ready=new Promise(r=>H?.ready?H.ready(d=>{boot(d);r()}):(boot(H?.data),r()));
+ready.then(()=>Promise.all(['data/people.json','data/skills.json','data/directories.json'].map(getJSON)).then(([p,k,d])=>{
+  SETUPS=p.map(clean).filter(s=>s.handle&&s.name);
+  if(!SETUPS.length)throw new Error('people.json had no usable records');
+  SKILLS=k.map(r=>({name:String(r.name||''),repo:String(r.repo||''),about:String(r.about||''),install:(Array.isArray(r.install)?r.install:[r.install]).map(x=>String(x||'').trim()).filter(Boolean)}));
+  DIRS=d.map(r=>({name:String(r.name||''),url:/^https:\/\//.test(r.url||'')?r.url:'#',desc:String(r.about||'')}));
+  stack=stack.filter(id=>itemOf(id));paintStack();
+  route();
+})).catch(err=>{$('view').innerHTML='<div class="col"><p class="empty" style="padding-top:96px">Couldn’t load the directory data. Reload the page to try again.</p></div>';console.error(err)});
+}
+</script>
+
+</body>
+</html>
