@@ -4,6 +4,19 @@ The "Daily refresh" GitHub Action (.github/workflows/daily-refresh.yml) follows 
 
 The goal is a single pull request a human can review in a few minutes. **Nothing goes live until that pull request is merged.** Never push to `main`.
 
+## 0. Do the searching every time
+
+The `checked` dates only record when GitHub stats were last pulled. They don't mean anyone looked for news or new people. Do the searches below on every run, even if the data looks fresh:
+
+- At least one web search per listed person for recent coverage.
+- At least 10 searches for new people and skills across different fields.
+
+Only after those searches may you conclude there's nothing new.
+
+## Report
+
+At the end of every run, write a short report to `/tmp/refresh-report.md`: how many searches you ran, what you found, what you proposed or why you proposed nothing, and the PR link if you opened one. The workflow shows it on the run page.
+
 ## 1. New coverage ("Seen in")
 
 For each person in `data/people.json`, look for coverage from the past 7 days about them **and their Claude skills or setup**: articles, podcasts, videos, talks, Hacker News threads with 100+ points, newsletters.
