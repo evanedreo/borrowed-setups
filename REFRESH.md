@@ -1,6 +1,6 @@
 # Daily refresh instructions
 
-A scheduled cloud task follows this file once a day. GitHub stats and stars refresh separately (the "Refresh GitHub stats" Action), so leave those numbers alone.
+The "Daily refresh" GitHub Action (.github/workflows/daily-refresh.yml) follows this file once a day. GitHub stats and stars refresh separately (the "Refresh GitHub stats" Action), so leave those numbers alone.
 
 The goal is a single pull request a human can review in a few minutes. **Nothing goes live until that pull request is merged.** Never push to `main`.
 

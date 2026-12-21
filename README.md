@@ -9,7 +9,7 @@ Live site: https://evanedreo.github.io/borrowed-setups/
 - `index.html` is the whole app. It reads `data/people.json`, `data/skills.json` and `data/directories.json`.
 - `build.py` builds the public site into `_site/`: SEO tags, one static page per person, `sitemap.xml`, `robots.txt`, `llms.txt` and `llms-full.txt`.
 - A GitHub Action runs the build and deploys to GitHub Pages on every push to `main`.
-- A daily scheduled task refreshes stats and news. It proposes new people and skills in a pull request, and they only go live once it's merged.
+- Two daily GitHub Actions keep it fresh: one updates GitHub stats directly; the other (Claude) proposes news, new people and new skills in a pull request, reviews it, and nothing goes live until it is merged.
 
 See `data/README.md` for every field and the listing bar.
 
