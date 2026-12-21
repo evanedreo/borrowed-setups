@@ -32,6 +32,7 @@ jobs:
         with:
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
           github_token: ${{ github.token }}
+          display_report: true
           prompt: |
             You maintain the Borrowed setups directory in this repository (${{ github.repository }}).
             Do today's daily refresh by following REFRESH.md exactly. Read REFRESH.md and data/README.md before anything else.
