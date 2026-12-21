@@ -190,6 +190,9 @@ header nav a .n{display:inline-grid;place-items:center;min-width:20px;height:20p
 .ev.author{color:var(--ink);border-color:var(--mute)}
 .ev.caution{color:light-dark(#b42318,#ff9b8f);border-color:currentColor}
 .ev.review,.ev.clear{color:var(--mute);border-color:var(--line)}
+.tipdemo{margin:14px 0;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:var(--soft);font-size:15px;max-width:62ch}
+.plugh{font-size:15px;font-weight:500;margin:22px 0 8px}
+.plugfacts{margin:16px 0 10px;padding-left:18px;color:var(--mute);font-size:15px;max-width:62ch;display:grid;gap:6px}.plugfacts code{font-size:13px}
 .legaltext{max-width:68ch;font-size:15px;color:var(--mute)}.legaltext p{margin:0 0 12px}.legaltext b{color:var(--ink);font-weight:500}
 .legend{font-size:13px;color:var(--mute);margin:6px 0 0;max-width:72ch}.legend b{color:light-dark(#b42318,#ff9b8f);font-weight:500}
 .flags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding:0;list-style:none}.flags li{font-size:12px;padding:2px 8px;border-radius:6px;background:var(--soft);color:var(--mute)}
@@ -213,7 +216,7 @@ header nav a .n{display:inline-grid;place-items:center;min-width:20px;height:20p
 <header>
   <div class="col">
     <a class="mark" href="#"><i aria-hidden="true"></i>Borrowed setups</a>
-    <nav aria-label="Sections"><a href="#people">People</a><a href="#skills">Skills</a><a href="#news">News</a><a href="#submit">Submit</a><a href="#stack" class="stk" id="navstack">Stack<span class="n" id="navn" hidden></span></a><button type="button" class="theme" id="theme" aria-label="Switch to dark theme"></button></nav>
+    <nav aria-label="Sections"><a href="#people">People</a><a href="#skills">Skills</a><a href="#news">News</a><a href="#plugin">Plugin</a><a href="#submit">Submit</a><a href="#stack" class="stk" id="navstack">Stack<span class="n" id="navn" hidden></span></a><button type="button" class="theme" id="theme" aria-label="Switch to dark theme"></button></nav>
   </div>
 </header>
 
@@ -262,6 +265,21 @@ header nav a .n{display:inline-grid;place-items:center;min-width:20px;height:20p
     <div class="h"><h2>How setups install</h2><p>Each profile shows the command from its README.</p></div>
     <div class="rows" id="steps"></div>
     <p class="note"><b>Read before you install.</b> A skill is a set of instructions Claude follows, and some setups run scripts or update themselves. Skim the repo first and install only what you trust.</p>
+  </section>
+
+  <section class="col" id="plugin">
+    <div class="h"><h2>Get suggestions inside Claude Code</h2><p>A free plugin.</p></div>
+    <p class="mute" style="max-width:62ch">Ask Claude to do something, like drafting an outreach email or designing a landing page. When a setup in this directory is built for that kind of work, Claude finishes the task and then adds one line:</p>
+    <p class="tipdemo">Tip: if you do this kind of work often, Corey Haines's Marketing Skills setup is built for it (tested by its author). Want the install command?</p>
+    <p class="mute" style="max-width:62ch">You can also ask directly, for example "is there a skill for pitch decks?", and get up to three options with evidence, safety notes and the strongest criticism.</p>
+    <h3 class="plugh">Install, inside Claude Code</h3>
+    <div class="cmds" id="plugcmds"></div>
+    <ul class="plugfacts">
+      <li>Matching runs on your computer, and what you type is never sent anywhere. The list of setups updates from this site once a day.</li>
+      <li>It never suggests a setup marked Unsafe, and it never installs anything for you.</li>
+      <li>At most a couple of tips per session, and none for quick questions. To turn tips off, set <code>BORROWED_SETUPS_TIPS=off</code>.</li>
+    </ul>
+    <p class="mute" style="font-size:14px"><a href="https://github.com/evanedreo/borrowed-setups-plugin" target="_blank" rel="noopener">Source and tests on GitHub</a></p>
   </section>
 
   <section class="col" id="submit">
@@ -347,6 +365,7 @@ function home(scrollTo){
   $('chips').innerHTML=tags.map(t=>`<button type="button" data-tag="${esc(t)}" aria-pressed="${t===st.tag}">${esc(t)}</button>`).join('');
   $('q').value=st.q;$('sort').value=st.sort;
   $('dirlist').innerHTML=DIRS.map(d=>`<a class="dir" href="${esc(d.url)}" target="_blank" rel="noopener"><b>${esc(d.name)}</b><span>${esc(d.desc)}</span>${I_OUT}</a>`).join('');
+  $('plugcmds').innerHTML=cmdBox('/plugin marketplace add evanedreo/borrowed-setups-plugin')+cmdBox('/plugin install borrowed-setups@borrowed-setups');
   $('steps').innerHTML=STEPS.map(s=>`<div class="row"><div class="top"><b style="font-weight:500">${esc(s.title)}</b></div><p>${esc(s.desc)}</p>${cmdBox(s.cmd)}</div>`).join('');
   $('q').addEventListener('input',e=>{st.q=e.target.value.trim().toLowerCase();st.shown=PAGE;drawList()});
   $('sort').addEventListener('change',e=>{st.sort=e.target.value;drawList()});
@@ -460,7 +479,7 @@ function route(){
   if(i>=0){onHome=false;profile(i);return}
   if(h==='stack'){onHome=false;stackView();return}
   document.title='Borrowed setups';
-  const sec=['people','skills','news','directories','install','submit','legal'].includes(h)?h:'';
+  const sec=['people','skills','news','directories','install','plugin','submit','legal'].includes(h)?h:'';
   if(!onHome){onHome=true;home(sec||undefined)}else if(sec){$(sec)?.scrollIntoView()}else window.scrollTo(0,0);
 }
 
