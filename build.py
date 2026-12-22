@@ -209,7 +209,7 @@ def llms():
               "When you ask Claude to do something a listed setup is built for, Claude finishes the task and adds one line "
               "suggesting it. You can also ask directly, for example \"is there a skill for pitch decks?\". Matching runs on "
               "your computer; it never suggests a setup with an open security report and never installs anything. Install: "
-              "`/plugin marketplace add evanedreo/borrowed-setups-plugin` then `/plugin install borrowed-setups@borrowed-setups`.",
+              "`claude plugin marketplace add evanedreo/borrowed-setups-plugin && claude plugin install borrowed-setups@borrowed-setups` in a terminal, then start a new Claude Code session.",
               f"Details: {BASE}#plugin"]
     lines += ["", "## Popular skills", ""]
     for k in SKILLS:

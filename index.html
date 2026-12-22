@@ -288,12 +288,13 @@ header nav a .n{display:inline-grid;place-items:center;min-width:20px;height:20p
     <p class="mute" style="max-width:62ch">Ask Claude to do something, like drafting an outreach email or designing a landing page. When a setup in this directory is built for that kind of work, Claude finishes the task and then adds one line:</p>
     <p class="tipdemo">Tip: if you do this kind of work often, Corey Haines's Marketing Skills setup is built for it (tested by its author). Want the install command?</p>
     <p class="mute" style="max-width:62ch">You can also ask directly, for example "is there a skill for pitch decks?", and get up to three options with evidence, safety notes and the strongest criticism.</p>
-    <h3 class="plugh">Install, inside Claude Code</h3>
+    <h3 class="plugh">Install: paste this in your terminal</h3>
     <div class="cmds" id="plugcmds"></div>
+    <p class="mute" style="font-size:14px;margin-top:10px;max-width:62ch">Then start a new Claude Code session and ask for something, like "help me draft an email to a client". It works in the Claude Code terminal and in the desktop app's Code tab, not in regular Claude chats.</p>
     <ul class="plugfacts">
       <li>Matching runs on your computer, and what you type is never sent anywhere. The list of setups updates from this site once a day.</li>
       <li>It never suggests a setup marked Unsafe, and it never installs anything for you.</li>
-      <li>At most a couple of tips per session, and none for quick questions. To turn tips off, set <code>BORROWED_SETUPS_TIPS=off</code>.</li>
+      <li>At most two tips per session, and none for quick questions or everyday code fixes. To turn tips off, set <code>BORROWED_SETUPS_TIPS=off</code>.</li>
     </ul>
     <p class="mute" style="font-size:14px"><a href="https://github.com/evanedreo/borrowed-setups-plugin" target="_blank" rel="noopener">Source and tests on GitHub</a></p>
   </section>
@@ -381,7 +382,7 @@ function home(scrollTo){
   $('chips').innerHTML=tags.map(t=>`<button type="button" data-tag="${esc(t)}" aria-pressed="${t===st.tag}">${esc(t)}</button>`).join('');
   $('q').value=st.q;$('sort').value=st.sort;
   $('dirlist').innerHTML=DIRS.map(d=>`<a class="dir" href="${esc(d.url)}" target="_blank" rel="noopener"><b>${esc(d.name)}</b><span>${esc(d.desc)}</span>${I_OUT}</a>`).join('');
-  $('plugcmds').innerHTML=cmdBox('/plugin marketplace add evanedreo/borrowed-setups-plugin')+cmdBox('/plugin install borrowed-setups@borrowed-setups');
+  $('plugcmds').innerHTML=cmdBox('claude plugin marketplace add evanedreo/borrowed-setups-plugin && claude plugin install borrowed-setups@borrowed-setups');
   $('steps').innerHTML=STEPS.map(s=>`<div class="row"><div class="top"><b style="font-weight:500">${esc(s.title)}</b></div><p>${esc(s.desc)}</p>${cmdBox(s.cmd)}</div>`).join('');
   $('q').addEventListener('input',e=>{st.q=e.target.value.trim().toLowerCase();st.shown=PAGE;drawList()});
   $('sort').addEventListener('change',e=>{st.sort=e.target.value;drawList()});
