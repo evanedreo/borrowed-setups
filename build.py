@@ -206,7 +206,7 @@ def llms():
         lines.append(f"- [{p['name']}: {p.get('setup', '')}]({url_for(p)}): {p.get('role', '')}. {p.get('about', '')} Evidence: {EVL[ev]}.")
     lines += ["", "## Claude Code plugin", "",
               "A free plugin (https://github.com/evanedreo/borrowed-setups-plugin) brings this directory into Claude Code. "
-              "When you ask Claude to do something a listed setup is built for, Claude finishes the task and adds one line "
+              "When you ask Claude to do something a listed setup is built for, Claude finishes the task and adds a short tip "
               "suggesting it. You can also ask directly, for example \"is there a skill for pitch decks?\". Matching runs on "
               "your computer; it never suggests a setup with an open security report and never installs anything. Install: "
               "`claude plugin marketplace add evanedreo/borrowed-setups-plugin && claude plugin install borrowed-setups@borrowed-setups` in a terminal, then start a new Claude Code session.",
